@@ -1,0 +1,121 @@
+# PRD : SaaS de Gestion pour Services de Nettoyage (MVP)
+
+## 1. Vision du Produit
+
+**Objectif** : Créer un logiciel SaaS (Software as a Service) intuitif et hautement automatisé pour gérer l'ensemble des opérations d'une entreprise de nettoyage. L'application doit couvrir le cycle de vie complet : de la gestion des clients et des intervenants à la facturation et la préparation de la paie. L'interface utilisateur sera moderne, épurée et conçue pour une prise en main en moins de 5 minutes.
+
+**Pilier du projet** : Fluidité et automatisation pour minimiser les tâches manuelles et les erreurs.
+
+## 2. Personas Utilisateurs
+
+*   **Administrateur / Gérant RH** : Gère les clients, les intervenants, les contrats, les devis, valide les prestations, supervise la facturation et la paie. A une vue d'ensemble sur l'activité.
+*   **Intervenant (Personnel de nettoyage)** : Consulte son planning, a accès aux informations de ses interventions. Le système doit pouvoir calculer ses heures pour la paie.
+*   **Client** : Reçoit des devis clairs, des factures précises et bénéficie d'un service bien planifié.
+
+## 3. Fonctionnalités Clés (MVP)
+
+### 3.1. Module de Base et Navigation
+
+*   **Interface Principale** : Une barre de navigation verticale à gauche.
+*   **Menus Dépliants** : Pour organiser les sections de manière logique et épurée.
+    *   Contacts
+        *   Clients
+        *   Intervenants
+    *   Ventes
+        *   Devis
+        *   Catalogue Produits/Services
+    *   Opérations
+        *   Planning des Prestations
+    *   Finance
+        *   Factures
+        *   Pré-Paie
+
+### 3.2. Gestion des Contacts
+
+*   **Table Clients** :
+    *   Champs : Nom, Prénom, Société, Adresse, Email, Téléphone, Mode de paiement, Informations de facturation, Historique des prestations.
+    *   Actions : Créer, Modifier, Archiver.
+*   **Table Intervenants** :
+    *   Champs : Nom, Prénom, Coordonnées, Statut (actif/inactif), Contrat lié (type, taux horaire/forfaitaire).
+    *   Actions : Créer, Modifier, Archiver.
+
+### 3.3. Gestion des Ventes
+
+*   **Catalogue Produits/Services** :
+    *   Interface pour créer et modifier des services pré-configurés.
+    *   Chaque service doit avoir : un titre, une description, et un mode de tarification.
+    *   **Deux modes de tarification** :
+        1.  `Forfait` : Prix fixe pour la prestation.
+        2.  `À l'heure` : Prix par heure.
+*   **Création de Devis** :
+    *   Interface de création de devis simple.
+    *   Sélectionner un client, ajouter des produits/services depuis le catalogue, ajuster les quantités et les prix si nécessaire.
+    *   **C'est au moment du devis que le mode de facturation est défini pour la future prestation : soit au `Forfait`, soit au `Réel` (à l'heure).**
+    *   **Export PDF** : Générer un PDF du devis, prêt à être envoyé au client.
+*   **Conversion de Devis en Prestation** :
+    *   Un bouton sur un devis accepté pour le convertir en `Prestation`.
+    *   La prestation hérite des informations du devis (client, services, mode de facturation).
+    *   **Deux types de prestations** :
+        1.  `Ponctuelle` : Une seule intervention à planifier.
+        2.  `Régulière` : Interventions récurrentes (ex: chaque semaine) générées sur le planning pour un **cycle d'un an, renouvelable automatiquement.**
+
+### 3.4. Planning et Gestion des Prestations
+
+*   **Interface de Planning** :
+    *   Vue calendrier (hebdomadaire/mensuelle) affichant toutes les prestations planifiées.
+    *   Chaque prestation sur le planning est un "bloc" visuel.
+*   **Affectation des Intervenants** :
+    *   Lier un intervenant à une ou plusieurs prestations directement depuis le planning (glisser-déposer ou via un menu).
+*   **Gestion des Affectations dans le Temps** :
+    *   Pour les prestations régulières (cycles), il doit être possible de lier un intervenant **à partir d'une date précise**. Cela permet de gérer facilement les remplacements ou les changements d'affectation en cours de cycle sans perturber l'historique.
+*   **Actions sur les Prestations (Clic Droit)** :
+    *   Un menu contextuel sur un bloc de prestation pour :
+        *   `Valider l'intervention` (pour la facturation).
+        *   `Affecter / Changer d'intervenant`.
+        *   `Annuler l'intervention`.
+        *   Voir les détails.
+*   **Validation pour Facturation** :
+    *   Les interventions doivent être marquées comme "validées" pour être incluses dans le prochain cycle de facturation.
+    *   Un bouton "Tout Valider" pour valider en masse toutes les interventions passées et non encore validées.
+
+### 3.5. Module de Facturation
+
+*   **Interface des Factures** :
+    *   Liste de toutes les factures générées, avec leur statut (Brouillon, Envoyée, Payée).
+*   **Automatisation de la Facturation** :
+    *   Un processus automatisé (ex: qui tourne le 1er de chaque mois).
+    *   Le système regroupe toutes les **prestations validées** du mois précédent pour chaque client.
+    *   Génère une facture par client avec le détail des prestations.
+    *   Le calcul du montant respecte le mode de facturation :
+        *   `Forfait` : Ajoute le montant fixe du service.
+        *   `Réel` : Multiplie les heures effectuées (à saisir sur la prestation) par le taux horaire.
+*   **Gestion des Cycles** :
+    *   Le système gère des cycles de facturation mensuels.
+
+### 3.6. Module de Pré-Paie
+
+*   **Calcul pour les Intervenants** :
+    *   Une interface qui, pour une période donnée (ex: un mois), calcule le total des heures ou des forfaits réalisés par chaque intervenant sur les **prestations validées**.
+    *   Ce module sert de base pour préparer la paie, mais ne la gère pas dans sa complétude (pas de calcul de charges, etc. pour le MVP).
+
+## 4. Modèles de Données (Schéma simplifié)
+
+*   `Client` (id, nom, contact_info, ...)
+*   `Intervenant` (id, nom, contact_info, contrat_id, ...)
+*   `Contrat_Intervenant` (id, type, taux_horaire, ...)
+*   `Produit` (id, nom, description, type_tarif, prix, ...)
+*   `Devis` (id, client_id, lignes_devis, statut, ...)
+*   `Ligne_Devis` (devis_id, produit_id, quantite, prix, ...)
+*   `Prestation` (id, devis_id, type (ponctuelle/régulière), statut, ...)
+*   `Intervention` (id, prestation_id, intervenant_id, date, heures_effectuees, statut (planifiée/validée/annulée), ...)
+*   `Facture` (id, client_id, date_emission, montant, statut, ...)
+*   `Ligne_Facture` (facture_id, intervention_id, description, montant, ...)
+
+## 5. Parcours Utilisateur (Exemple)
+
+1.  L'**Admin** crée un nouveau `Client`.
+2.  L'**Admin** crée un `Devis` pour ce client en ajoutant le service "Ménage hebdomadaire - 3h" (tarif `À l'heure`).
+3.  Le client accepte. L'**Admin** convertit le `Devis` en `Prestation` de type `Régulière`.
+4.  Le système génère les `Interventions` pour les 3 prochains mois dans le `Planning`.
+5.  Chaque semaine, l'**Admin** affecte un `Intervenant` à l'intervention de la semaine.
+6.  L'intervention a lieu. L'**Admin** la `

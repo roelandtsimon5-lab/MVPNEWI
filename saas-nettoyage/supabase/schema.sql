@@ -172,3 +172,4 @@ INSERT INTO produits (nom, description, type_tarif, prix) VALUES
 ('Forfait bureau - petit', 'Nettoyage bureau jusqu''à 50m²', 'forfait', 80.00),
 ('Forfait bureau - moyen', 'Nettoyage bureau de 50 à 100m²', 'forfait', 150.00),
 ('Nettoyage après travaux', 'Remise en état après rénovation', 'heure', 30.00);
+

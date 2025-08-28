@@ -55,3 +55,4 @@ INSERT INTO lignes_factures (facture_id, intervention_id, description, montant) 
 ((SELECT id FROM factures LIMIT 1), 
  (SELECT id FROM interventions WHERE statut = 'validee' LIMIT 1), 
  'Ménage standard - 2h effectuées le 27/01/2025', 50.00);
+

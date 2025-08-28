@@ -1,0 +1,164 @@
+{
+  "master": {
+    "tasks": [
+      {
+        "id": 1,
+        "title": "Configuration du projet et architecture de base",
+        "description": "Initialiser le projet Next.js avec TypeScript, configurer Supabase/Firebase, et mettre en place l'architecture de base du SaaS",
+        "status": "pending",
+        "dependencies": [],
+        "priority": "high",
+        "details": "- Créer un nouveau projet Next.js 14+ avec TypeScript\n- Configurer TailwindCSS et Shadcn/UI pour l'interface\n- Initialiser Supabase ou Firebase pour le backend\n- Configurer l'authentification utilisateur\n- Mettre en place la structure de dossiers (components, pages, lib, types)\n- Configurer les variables d'environnement\n- Installer les dépendances nécessaires (pdf-lib pour PDF, date-fns pour dates)",
+        "testStrategy": "Vérifier que le projet démarre correctement, que l'authentification fonctionne, et que la connexion à la base de données est établie"
+      },
+      {
+        "id": 2,
+        "title": "Schéma de base de données et modèles",
+        "description": "Créer le schéma de base de données complet avec toutes les tables nécessaires selon le PRD",
+        "status": "pending",
+        "dependencies": [
+          1
+        ],
+        "priority": "high",
+        "details": "Tables à créer :\n- clients (id, nom, prenom, societe, adresse, email, telephone, mode_paiement, infos_facturation, created_at, updated_at)\n- intervenants (id, nom, prenom, coordonnees, statut, contrat_id, created_at, updated_at)\n- contrats_intervenants (id, type, taux_horaire, taux_forfaitaire, created_at, updated_at)\n- produits (id, nom, description, type_tarif, prix, created_at, updated_at)\n- devis (id, client_id, statut, mode_facturation, created_at, updated_at)\n- lignes_devis (id, devis_id, produit_id, quantite, prix_unitaire)\n- prestations (id, devis_id, type, statut, cycle_debut, cycle_fin, created_at, updated_at)\n- interventions (id, prestation_id, intervenant_id, date_prevue, heures_effectuees, statut, created_at, updated_at)\n- factures (id, client_id, date_emission, montant_total, statut, created_at, updated_at)\n- lignes_factures (id, facture_id, intervention_id, description, montant)",
+        "testStrategy": "Tester la création, lecture, mise à jour et suppression sur chaque table. Vérifier les contraintes de clés étrangères"
+      },
+      {
+        "id": 3,
+        "title": "Interface principale et navigation",
+        "description": "Créer l'interface principale avec la barre de navigation verticale et les menus dépliants",
+        "status": "pending",
+        "dependencies": [
+          1
+        ],
+        "priority": "high",
+        "details": "- Créer un layout principal avec sidebar verticale à gauche\n- Implémenter les menus dépliants pour :\n  * Contacts (Clients, Intervenants)\n  * Ventes (Devis, Catalogue)\n  * Opérations (Planning)\n  * Finance (Factures, Pré-Paie)\n- Utiliser des icônes appropriées (Lucide React)\n- Responsive design pour mobile/tablet\n- État actif/inactif des menus\n- Navigation avec Next.js router",
+        "testStrategy": "Tester la navigation entre toutes les sections, vérifier le responsive design sur différentes tailles d'écran"
+      },
+      {
+        "id": 4,
+        "title": "Gestion des clients",
+        "description": "Implémenter le module complet de gestion des clients avec CRUD et interface utilisateur",
+        "status": "pending",
+        "dependencies": [
+          2,
+          3
+        ],
+        "priority": "high",
+        "details": "- Page de liste des clients avec tableau paginé et recherche\n- Formulaire de création/modification de client\n- Validation des données (email, téléphone)\n- Actions : Créer, Modifier, Archiver\n- Historique des prestations par client\n- Export des données clients\n- Gestion des modes de paiement\n- Interface responsive et intuitive",
+        "testStrategy": "Tester toutes les opérations CRUD, validation des formulaires, recherche et filtrage, archivage des clients"
+      },
+      {
+        "id": 5,
+        "title": "Gestion des intervenants et contrats",
+        "description": "Implémenter la gestion complète des intervenants avec leurs contrats et statuts",
+        "status": "done",
+        "dependencies": [
+          2,
+          3
+        ],
+        "priority": "high",
+        "details": "- Page de liste des intervenants avec statut actif/inactif\n- Formulaire de création/modification d'intervenant\n- Gestion des contrats (type, taux horaire/forfaitaire)\n- Liaison intervenant-contrat\n- Calcul automatique des heures/forfaits\n- Historique des interventions par intervenant\n- Gestion des remplacements avec dates effectives",
+        "testStrategy": "Tester la création d'intervenants, liaison avec contrats, changement de statut, calculs de paie"
+      },
+      {
+        "id": 6,
+        "title": "Catalogue de produits/services",
+        "description": "Créer le système de catalogue avec les deux modes de tarification (forfait/heure)",
+        "status": "done",
+        "dependencies": [
+          2,
+          3
+        ],
+        "priority": "medium",
+        "details": "- Interface de gestion du catalogue\n- Création/modification de services\n- Deux modes de tarification :\n  * Forfait : prix fixe\n  * À l'heure : prix par heure\n- Catégorisation des services\n- Services pré-configurés pour le nettoyage\n- Import/export du catalogue\n- Recherche et filtrage",
+        "testStrategy": "Tester la création de services avec les deux modes de tarification, modification, suppression, recherche"
+      },
+      {
+        "id": 7,
+        "title": "Système de devis avec génération PDF",
+        "description": "Implémenter la création de devis, sélection des services, et génération PDF",
+        "status": "pending",
+        "dependencies": [
+          4,
+          6
+        ],
+        "priority": "high",
+        "details": "- Interface de création de devis intuitive\n- Sélection client depuis la base\n- Ajout de services depuis le catalogue\n- Ajustement des quantités et prix\n- Définition du mode de facturation (forfait/réel)\n- Génération PDF avec mise en page professionnelle\n- Sauvegarde et gestion des statuts de devis\n- Envoi par email (optionnel pour MVP)",
+        "testStrategy": "Tester la création de devis complets, génération PDF, sauvegarde, modification des prix"
+      },
+      {
+        "id": 8,
+        "title": "Conversion devis en prestations et gestion des cycles",
+        "description": "Implémenter la conversion des devis acceptés en prestations avec gestion des cycles annuels",
+        "status": "pending",
+        "dependencies": [
+          7
+        ],
+        "priority": "high",
+        "details": "- Bouton de conversion devis -> prestation\n- Héritage des informations du devis\n- Gestion des deux types :\n  * Ponctuelle : une seule intervention\n  * Régulière : cycle d'un an auto-renouvelable\n- Génération automatique des interventions pour les prestations régulières\n- Paramétrage de la fréquence (hebdomadaire, mensuelle)\n- Gestion du renouvellement automatique des cycles",
+        "testStrategy": "Tester la conversion pour les deux types de prestations, génération des interventions récurrentes, renouvellement des cycles"
+      },
+      {
+        "id": 9,
+        "title": "Interface de planning avec gestion des interventions",
+        "description": "Créer l'interface de planning calendrier avec affectation des intervenants et actions contextuelles",
+        "status": "pending",
+        "dependencies": [
+          5,
+          8
+        ],
+        "priority": "high",
+        "details": "- Vue calendrier (hebdomadaire/mensuelle) avec FullCalendar ou similaire\n- Affichage des interventions comme blocs visuels\n- Glisser-déposer pour affecter les intervenants\n- Menu contextuel (clic droit) avec actions :\n  * Valider l'intervention\n  * Changer d'intervenant\n  * Annuler l'intervention\n  * Voir détails\n- Gestion des affectations avec dates effectives\n- Bouton 'Tout Valider' pour validation en masse\n- Codes couleur par statut",
+        "testStrategy": "Tester l'affichage du planning, affectation d'intervenants, toutes les actions du menu contextuel, validation en masse"
+      },
+      {
+        "id": 10,
+        "title": "Système de facturation automatisée",
+        "description": "Implémenter le module de facturation avec cycles mensuels et génération automatique",
+        "status": "pending",
+        "dependencies": [
+          9
+        ],
+        "priority": "high",
+        "details": "- Interface de gestion des factures avec statuts\n- Processus automatisé de facturation mensuelle\n- Regroupement des prestations validées par client\n- Calcul selon le mode de facturation :\n  * Forfait : montant fixe\n  * Réel : heures × taux horaire\n- Génération PDF des factures\n- Gestion des cycles de facturation\n- Suivi des paiements (Brouillon, Envoyée, Payée)\n- Historique des factures par client",
+        "testStrategy": "Tester la génération automatique de factures, calculs pour les deux modes, génération PDF, gestion des statuts"
+      },
+      {
+        "id": 11,
+        "title": "Module de pré-paie pour les intervenants",
+        "description": "Créer l'interface de calcul des heures et forfaits pour la préparation de la paie",
+        "status": "pending",
+        "dependencies": [
+          9
+        ],
+        "priority": "medium",
+        "details": "- Interface de sélection de période (mois, trimestre)\n- Calcul automatique par intervenant :\n  * Total des heures validées\n  * Total des forfaits validés\n  * Montant brut calculé\n- Export des données pour logiciel de paie\n- Historique des calculs de paie\n- Filtrage par intervenant ou période\n- Validation des calculs avant export",
+        "testStrategy": "Tester les calculs pour différentes périodes, export des données, validation des montants calculés"
+      },
+      {
+        "id": 12,
+        "title": "Tests, optimisations et déploiement",
+        "description": "Finaliser l'application avec tests complets, optimisations et déploiement",
+        "status": "pending",
+        "dependencies": [
+          10,
+          11
+        ],
+        "priority": "medium",
+        "details": "- Tests unitaires des fonctions critiques\n- Tests d'intégration des flux complets\n- Optimisation des performances (lazy loading, cache)\n- Sécurisation des API routes\n- Configuration de production\n- Déploiement sur Vercel/Netlify\n- Configuration du domaine personnalisé\n- Monitoring et logs d'erreur\n- Documentation utilisateur basique",
+        "testStrategy": "Tests end-to-end du parcours utilisateur complet, tests de charge, vérification de la sécurité, validation du déploiement"
+      }
+    ],
+    "metadata": {
+      "projectName": "SaaS de Gestion pour Services de Nettoyage",
+      "totalTasks": 12,
+      "sourceFile": "scripts/prd.txt",
+      "generatedAt": "2025-01-27",
+      "version": "1.0.0",
+      "description": "Plan de développement pour un MVP de gestion d'entreprise de nettoyage avec automatisation complète du cycle devis-prestation-facturation-paie",
+      "created": "2025-08-27T13:03:08.929Z",
+      "updated": "2025-08-27T13:26:54.500Z"
+    }
+  }
+}

@@ -53,3 +53,4 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=votre-cle-anon-ici
 2. Créer les API routes pour chaque table
 3. Implémenter les interfaces utilisateur
 4. Tester les fonctionnalités CRUD
+

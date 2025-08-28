@@ -235,3 +235,4 @@ export default function ClientForm({ client, onSubmit, onCancel, isLoading = fal
     </Card>
   );
 }
+
